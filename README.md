@@ -17,9 +17,9 @@ Attach a reminder, with a free-text note, to any email, and get notified when it
 
 ## Install
 
-From **addons.thunderbird.net**: search for "Mail Reminders" in *Tools → Add-ons and Themes*.
+Download the latest `.xpi` from the [Releases page](../../releases/latest), then in Thunderbird open *Add-ons and Themes → gear icon → Install Add-on From File…* and select it.
 
-Or from a release file: *Add-ons and Themes → gear icon → Install Add-on From File…*
+The store listing on addons.thunderbird.net is under review; once approved you can also install it by searching for "Mail Reminders".
 
 Requires Thunderbird 115 or newer (tagging needs 121 or newer).
 
