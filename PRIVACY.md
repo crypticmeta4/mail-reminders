@@ -8,4 +8,4 @@
 - The add-on never changes the stored content of your emails. If you choose to, it marks an email as unread or adds a tag when a reminder is due.
 - Removing the add-on deletes its stored data.
 
-Contact: see the project page at https://github.com/peterinio/mail-reminders
+Contact: see the project page at https://github.com/crypticmeta4/mail-reminders
