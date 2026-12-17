@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Mail Reminders",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Add a reminder with your own note to any email. Get notified, tag it, mark it unread, and see a banner on the message.",
   "author": "Petros Printezis",
   "homepage_url": "https://github.com/crypticmeta4/mail-reminders",
@@ -40,16 +40,16 @@
   "message_display_action": {
     "default_title": "Remind me about this email",
     "default_icon": {
-      "16": "icons/icon-48.png",
-      "32": "icons/icon-48.png"
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
     },
     "default_popup": "popup/set.html"
   },
   "browser_action": {
     "default_title": "My email reminders",
     "default_icon": {
-      "16": "icons/icon-48.png",
-      "32": "icons/icon-48.png"
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
     },
     "default_popup": "popup/list.html"
   }
