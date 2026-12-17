@@ -1,5 +1,7 @@
 # Mail Reminders for Thunderbird
 
+![Mail Reminders for Thunderbird](docs/social-preview.png)
+
 Attach a reminder, with a free-text note, to any email, and get notified when it's due.
 
 ## Features
