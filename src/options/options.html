@@ -51,6 +51,15 @@
   <div id="status"></div>
 
   <hr>
+  <h2>Backup</h2>
+  <p class="hint" style="margin-left:0">Save your reminders and settings to a file, and load them back later (for example after removing and re-adding the add-on, or on another computer). Importing adds reminders that aren't already there and never deletes anything.</p>
+  <button id="exportBtn">Export to file…</button>
+  <button id="importBtn">Import from file…</button>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div id="backupStatus" class="hint" style="margin-left:0"></div>
+  <textarea id="exportText" readonly hidden style="width:100%;height:120px;margin-top:6px"></textarea>
+
+  <hr>
   <h2>Diagnostics</h2>
   <p class="hint" style="margin-left:0">What happened the last time a reminder fired. If something doesn't work, include this text when you report a problem.</p>
   <pre id="diag" style="white-space:pre-wrap; padding:10px; border:1px solid #8886; border-radius:6px; font-size:12px"></pre>

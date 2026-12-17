@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Mail Reminders",
-  "version": "1.6.3",
+  "version": "1.7.0",
   "description": "Add a reminder with your own note to any email. Get notified, tag it, mark it unread, and see a banner on the message.",
   "author": "Petros Printezis",
   "homepage_url": "https://github.com/crypticmeta4/mail-reminders",

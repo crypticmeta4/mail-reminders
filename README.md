@@ -14,6 +14,7 @@ Attach a reminder, with a free-text note, to any email, and get notified when it
 - **Reminders list** on the toolbar with an overdue badge; Open, Edit, Snooze (minutes, hours or days) and Done
 - **Your defaults** for reminder time and snooze length
 - Reminders missed while Thunderbird was closed are delivered at the next start
+- Export and import your reminders and settings from the Settings page (backup before reinstalling)
 
 ## Install
 

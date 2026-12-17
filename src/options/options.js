@@ -105,6 +105,59 @@
     wire("projectLink", base, base);
     wire("issuesLink", base ? base + "/issues" : "");
   }
+
+  // ----- Backup: export / import (reminders + settings) -----
+  {
+    const bs = t => { $("backupStatus").textContent = t; };
+    $("exportBtn").addEventListener("click", async () => {
+      try {
+        const data = {
+          app: "mail-reminders",
+          format: 1,
+          exportedAt: new Date().toISOString(),
+          version: messenger.runtime.getManifest().version,
+          reminders: await Reminders.all(),
+          settings: await Reminders.settings()
+        };
+        const text = JSON.stringify(data, null, 2);
+        const name = "mail-reminders-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+        const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+        const a = document.createElement("a");
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        // fallback if the download doesn't start: the text can be copied by hand
+        $("exportText").value = text; $("exportText").hidden = false;
+        bs("Exported " + data.reminders.length + " reminder(s) to " + name + ". If no file was saved, copy the text below into a .json file.");
+      } catch (e) { bs("Export failed: " + e.message); }
+    });
+
+    $("importBtn").addEventListener("click", () => $("importFile").click());
+    $("importFile").addEventListener("change", async () => {
+      const f = $("importFile").files[0];
+      $("importFile").value = "";
+      if (!f) return;
+      try {
+        const data = JSON.parse(await f.text());
+        if (!data || data.app !== "mail-reminders" || !Array.isArray(data.reminders)) throw new Error("this is not a Mail Reminders backup file");
+        const current = await Reminders.all();
+        const have = new Set(current.map(r => r.id));
+        let added = 0, skipped = 0, invalid = 0;
+        for (const r of data.reminders) {
+          if (!r || typeof r.id !== "string" || typeof r.due !== "number") { invalid++; continue; }
+          if (have.has(r.id)) { skipped++; continue; }
+          current.push(r); have.add(r.id); added++;
+        }
+        await Reminders.save(current);
+        let settingsMsg = "";
+        if (data.settings && typeof data.settings === "object" && confirm("Also restore the settings from the backup (this replaces your current settings)?")) {
+          await Reminders.saveSettings(Object.assign({}, await Reminders.settings(), data.settings));
+          settingsMsg = " Settings restored — reopen this page to see them.";
+        }
+        bs("Imported " + added + " reminder(s); " + skipped + " already present" + (invalid ? "; " + invalid + " invalid entry(ies) ignored" : "") + "." + settingsMsg);
+      } catch (e) { bs("Import failed: " + e.message); }
+    });
+  }
   $("refreshDiag").addEventListener("click", showDiag);
   showDiag();
 
