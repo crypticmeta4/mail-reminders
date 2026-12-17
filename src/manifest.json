@@ -1,0 +1,56 @@
+{
+  "manifest_version": 2,
+  "name": "Mail Reminders",
+  "version": "1.6.0",
+  "description": "Add a reminder with your own note to any email. Get notified, tag it, mark it unread, and see a banner on the message.",
+  "author": "Petros Printezis",
+  "homepage_url": "https://github.com/peterinio/mail-reminders",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mail-reminders@local.addon",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "alarms",
+    "notifications",
+    "storage",
+    "messagesRead",
+    "messagesUpdate",
+    "messagesTags",
+    "messagesTagsList",
+    "accountsRead",
+    "menus",
+    "messagesModify"
+  ],
+  "background": {
+    "scripts": [
+      "common.js",
+      "background.js"
+    ]
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "message_display_action": {
+    "default_title": "Remind me about this email",
+    "default_icon": {
+      "16": "icons/icon-48.png",
+      "32": "icons/icon-48.png"
+    },
+    "default_popup": "popup/set.html"
+  },
+  "browser_action": {
+    "default_title": "My email reminders",
+    "default_icon": {
+      "16": "icons/icon-48.png",
+      "32": "icons/icon-48.png"
+    },
+    "default_popup": "popup/list.html"
+  }
+}

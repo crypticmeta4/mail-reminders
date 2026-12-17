@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Remind me about this email</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <h1>Remind me about this email</h1>
+  <div class="meta" id="meta"></div>
+
+  <div class="row" id="presets"></div>
+
+  <label for="when">Remind me at</label>
+  <input type="datetime-local" id="when">
+
+  <label for="note">What do I need to remember?</label>
+  <textarea id="note" placeholder="e.g. Ask Maria for the signed contract before replying"></textarea>
+
+  <div class="actions">
+    <button id="remove" hidden>Remove</button>
+    <span></span>
+    <button id="save" class="primary">Save reminder</button>
+  </div>
+  <script src="../common.js"></script>
+  <script src="set.js"></script>
+</body></html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Mail Reminders – Settings</title>
+<link rel="stylesheet" href="../popup/style.css"></head>
+<body class="options">
+  <h1>Mail Reminders – Settings</h1>
+  <h2 style="margin-top:0">How should I notify you?</h2>
+  <p>Pick any combination. Everything applies when a reminder comes due.</p>
+
+  <label class="check"><input type="checkbox" id="popup"> Popup window inside Thunderbird</label>
+  <p class="hint">A small window listing what's due, with Open / Edit / Snooze / Done.</p>
+
+  <label class="check"><input type="checkbox" id="desktop"> Desktop notification (from your operating system)</label>
+  <p class="hint">Can be silenced by Do Not Disturb / Focus mode.</p>
+
+  <label class="check"><input type="checkbox" id="openTab"> Open the email in a new tab</label>
+
+  <label class="check"><input type="checkbox" id="markUnread"> Mark the email as unread</label>
+
+  <label class="check"><input type="checkbox" id="tag"> Add a tag to the email</label>
+  <div style="margin-left:26px; margin-top:4px; max-width:320px"><select id="tagKey"></select></div>
+  <p class="hint">The tag is removed again when you click “Done”. Needs Thunderbird 121+.</p>
+
+  <hr>
+  <h2>Default reminder time</h2>
+  <p class="hint" style="margin-left:0">Pre-filled when you set a new reminder on an email.</p>
+  <div class="field">
+    <select id="defaultMode" style="width:auto">
+      <option value="tomorrow">Tomorrow at a set time</option>
+      <option value="offset">A set amount of time from now</option>
+    </select>
+  </div>
+  <div class="field" id="offsetRow">
+    In <input type="number" id="defaultAmount" min="1" step="1" style="width:70px">
+    <select id="defaultUnit" style="width:auto"><option value="minutes">minutes</option><option value="hours">hours</option><option value="days">days</option></select>
+  </div>
+  <div class="field">
+    <label for="defaultTime" style="margin:0;font-weight:normal">Time of day:</label>
+    <input type="time" id="defaultTime">
+  </div>
+  <p class="hint" style="margin-left:0">The time of day is also used by the “Tomorrow”, “Next Monday” and “In 1 week” buttons.</p>
+
+  <h2>Default snooze</h2>
+  <div class="field">
+    <input type="number" id="snoozeAmount" min="1" step="1" style="width:70px">
+    <select id="snoozeUnit" style="width:auto"><option value="minutes">minutes</option><option value="hours">hours</option><option value="days">days</option></select>
+    <span class="hint" style="margin:0">(pre-filled in the Snooze box; you can change it each time)</span>
+  </div>
+
+  <hr>
+  <button id="test">Send a test reminder</button>
+  <div id="status"></div>
+
+  <hr>
+  <h2>Diagnostics</h2>
+  <p class="hint" style="margin-left:0">What happened the last time a reminder fired. If something doesn't work, include this text when you report a problem.</p>
+  <pre id="diag" style="white-space:pre-wrap; padding:10px; border:1px solid #8886; border-radius:6px; font-size:12px"></pre>
+  <button id="refreshDiag">Refresh</button>
+
+  <hr>
+  <h2>About</h2>
+  <p><strong>Mail Reminders</strong> <span id="aboutVersion"></span><br>
+     by <span id="aboutAuthor"></span></p>
+  <p>Questions, bug reports and ideas are welcome on the project page:<br>
+     <a id="projectLink" href="#" target="_blank" rel="noopener"></a></p>
+  <p><a id="issuesLink" href="#" target="_blank" rel="noopener">Report a problem or request a feature</a></p>
+  <p class="hint" style="margin-left:0">Privacy: your reminders and notes are stored only in your Thunderbird profile on this computer. The add-on makes no network connections and sends no data anywhere.</p>
+
+  <script src="../common.js"></script>
+  <script src="options.js"></script>
+</body></html>

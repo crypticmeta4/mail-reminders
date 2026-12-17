@@ -1,0 +1,31 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; font-size: 13px; }
+body { margin: 0; padding: 12px; width: 340px; box-sizing: border-box; }
+body.wide { width: auto; }
+body.options { width: auto; max-width: 560px; margin: 0 auto; padding: 24px; font-size: 14px; }
+h1 { font-size: 14px; margin: 0 0 4px; }
+body.options h1 { font-size: 20px; margin-bottom: 12px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.meta { opacity: .7; margin-bottom: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+label { display: block; font-weight: 600; margin: 10px 0 4px; }
+label.check { font-weight: normal; display: flex; align-items: center; gap: 8px; margin: 10px 0 2px; }
+.hint { opacity: .7; margin: 0 0 6px 26px; font-size: 12px; }
+textarea, input[type=datetime-local], select { width: 100%; box-sizing: border-box; padding: 6px; font: inherit; }
+textarea { min-height: 70px; resize: vertical; margin-top: 6px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: inherit; padding: 5px 9px; cursor: pointer; }
+button.primary { font-weight: 600; }
+.actions { display: flex; justify-content: space-between; margin-top: 12px; }
+.item { border: 1px solid #8888; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+.item.due { border-color: #d9534f; background: #d9534f18; }
+.item .subj { font-weight: 600; word-break: break-word; }
+.item .note { margin: 6px 0; white-space: pre-wrap; word-break: break-word; }
+.item .when { opacity: .75; }
+.item .row { margin-top: 6px; }
+.empty { opacity: .7; text-align: center; padding: 20px 0; }
+#status { margin-top: 12px; opacity: .8; min-height: 1.2em; }
+hr { border: 0; border-top: 1px solid #8886; margin: 20px 0; }
+.snooze { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #8886; display: flex; flex-direction: column; gap: 8px; }
+input[type=number], input[type=time] { padding: 6px; font: inherit; box-sizing: border-box; }
+h2 { font-size: 16px; margin: 20px 0 4px; }
+.field { margin: 8px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+[hidden] { display: none !important; }
