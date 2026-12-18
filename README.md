@@ -26,7 +26,7 @@ Requires Thunderbird 115 or newer (tagging needs 121 or newer).
 
 ## Support the project
 
-Mail Reminders is free. If you find it useful, you can [buy me a coffee on Ko-fi](https://ko-fi.com/peterinio23). Entirely optional.
+Mail Reminders is free. If you find it useful, you can support it on [Ko-fi](https://ko-fi.com/peterinio23) or through [GitHub Sponsors](https://github.com/sponsors/crypticmeta4). Entirely optional.
 
 ## Privacy
 
