@@ -24,6 +24,10 @@ The store listing on addons.thunderbird.net is under review; once approved you c
 
 Requires Thunderbird 115 or newer (tagging needs 121 or newer).
 
+## Support the project
+
+Mail Reminders is free. If you find it useful, you can [buy me a coffee on Ko-fi](https://ko-fi.com/peterinio23). Entirely optional.
+
 ## Privacy
 
 Everything is stored locally in your Thunderbird profile. The add-on makes no network connections and sends no data anywhere. See [PRIVACY.md](PRIVACY.md).

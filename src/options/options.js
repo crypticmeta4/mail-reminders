@@ -104,6 +104,7 @@
     };
     wire("projectLink", base, base);
     wire("issuesLink", base ? base + "/issues" : "");
+    wire("supportLink", "https://ko-fi.com/peterinio23");
   }
 
   // ----- Backup: export / import (reminders + settings) -----
