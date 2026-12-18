@@ -71,14 +71,14 @@ const Reminders = {
     return true;
   },
 
-  // Tags (messages.tags exists in TB 121+, older versions use listTags/createTag)
+  // Tags use the messages.tags API (Thunderbird 121+). On older versions tagging is simply unavailable.
   async listTags() {
-    return messenger.messages.tags ? messenger.messages.tags.list() : messenger.messages.listTags();
+    if (!messenger.messages.tags) throw new Error("tags need Thunderbird 121 or newer");
+    return messenger.messages.tags.list();
   },
   async createTag(key, name, color) {
-    return messenger.messages.tags
-      ? messenger.messages.tags.create(key, name, color)
-      : messenger.messages.createTag(key, name, color);
+    if (!messenger.messages.tags) throw new Error("tags need Thunderbird 121 or newer");
+    return messenger.messages.tags.create(key, name, color);
   },
   // Remove the tag we added (called when a reminder is marked Done / removed)
   async removeTag(r) {
